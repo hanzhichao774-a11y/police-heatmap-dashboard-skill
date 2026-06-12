@@ -137,6 +137,7 @@ import HudPanel from './HudPanel.vue'
 const props = defineProps<{
   screen: DashboardScreen
   currentDate: number
+  activeCategory?: string | null
 }>()
 
 const emit = defineEmits<{
@@ -165,7 +166,7 @@ const heatMaskImage = computed(() => {
 const heatmapModel = computed(() => {
   const width = heatmapContainer.value?.clientWidth || svgSize.width
   const height = heatmapContainer.value?.clientHeight || svgSize.height
-  return buildHeatmapJsModel(props.screen.level, props.screen.heatConfig, bounds.value, paths.value, width, height)
+  return buildHeatmapJsModel(props.screen.level, props.screen.heatConfig, bounds.value, paths.value, width, height, props.activeCategory ?? null)
 })
 // 热力层位置稳定，不再随日期抖动；联动完全由当天 heatConfig.regionValues 数据驱动。
 const heatLayerStyle = computed(() => ({
@@ -237,7 +238,7 @@ async function renderHeatmap() {
   if (!container || !paths.value.length) return
   const width = Math.max(Math.round(container.clientWidth), 1)
   const height = Math.max(Math.round(container.clientHeight), 1)
-  const model = buildHeatmapJsModel(props.screen.level, props.screen.heatConfig, bounds.value, paths.value, width, height)
+  const model = buildHeatmapJsModel(props.screen.level, props.screen.heatConfig, bounds.value, paths.value, width, height, props.activeCategory ?? null)
   const values = model.points.map((point) => point.value)
   const peakValue = Math.max(...values, 1)
   const renderMax = Math.max(model.max * 0.42, peakValue * 0.72, 1)
@@ -318,7 +319,7 @@ watch(
 )
 
 watch(
-  () => [props.screen.heatConfig, props.currentDate, bounds.value, paths.value],
+  () => [props.screen.heatConfig, props.currentDate, props.activeCategory, bounds.value, paths.value],
   () => renderHeatmap(),
   { deep: true },
 )

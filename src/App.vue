@@ -3,10 +3,16 @@
     <HeaderBar :screen="currentScreen" :current-date="dashboard.currentDate" />
 
     <section class="dashboard-layout">
-      <LeftLegend :legend-desc="currentScreen.legendDesc" />
+      <LeftLegend
+        :categories="currentScreen.categories"
+        :total="currentScreen.summary.total"
+        :active-category="activeCategory"
+        @select-category="setActiveCategory"
+      />
       <DashboardMap
         :screen="currentScreen"
         :current-date="dashboard.currentDate"
+        :active-category="activeCategory"
         @drill="setAdcode"
         @jump="setAdcode"
         @back="goBack"
@@ -19,7 +25,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onMounted, onUnmounted, reactive } from 'vue'
+import { computed, onMounted, onUnmounted, reactive, ref } from 'vue'
 import HeaderBar from './components/HeaderBar.vue'
 import LeftLegend from './components/LeftLegend.vue'
 import DashboardMap from './components/DashboardMap.vue'
@@ -39,6 +45,12 @@ const currentScreen = computed(() => {
   // 方案A：按当天切片覆盖屏级字段，让热力/榜单/态势/分类/24h 随时间轴联动。
   return resolveDailyScreen(screen, dashboard.currentDate)
 })
+
+// 警情分类筛选（null = 全部警情，默认）。仅驱动地图热区按分类重新分布，地图配色不变。
+const activeCategory = ref<string | null>(null)
+function setActiveCategory(name: string | null) {
+  activeCategory.value = name
+}
 
 function replaceDashboard(next: DashboardInput) {
   dashboard.currentAdcode = next.currentAdcode

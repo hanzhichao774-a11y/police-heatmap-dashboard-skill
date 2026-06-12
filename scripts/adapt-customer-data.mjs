@@ -127,15 +127,19 @@ function heatCore(value) {
 }
 
 // 把一批记录聚合成 regionValues（按当天 / 当月通用）。value 在该批次内归一化到 100。
+// 同时累计每街道每分类计数（categoryValues），供左侧分类筛选时按类重算热力。
 function buildRegionValues(records, matchOf) {
   const byStreet = new Map()
   for (const record of records) {
     const matcher = matchOf(record)
     if (!matcher) continue
     if (!byStreet.has(matcher.adcode)) {
-      byStreet.set(matcher.adcode, { name: matcher.name, adcode: matcher.adcode, count: 0 })
+      byStreet.set(matcher.adcode, { name: matcher.name, adcode: matcher.adcode, count: 0, categoryValues: {} })
     }
-    byStreet.get(matcher.adcode).count += 1
+    const stat = byStreet.get(matcher.adcode)
+    stat.count += 1
+    const categoryName = classify(record).name
+    stat.categoryValues[categoryName] = (stat.categoryValues[categoryName] ?? 0) + 1
   }
   const total = [...byStreet.values()].reduce((sum, item) => sum + item.count, 0)
   const maxCount = Math.max(...[...byStreet.values()].map((item) => item.count), 1)
@@ -151,6 +155,7 @@ function buildRegionValues(records, matchOf) {
         value,
         count: item.count,
         percent: percent(item.count, total),
+        categoryValues: item.categoryValues,
         radius: heatRadius(tier),
         tier,
         depth: Number((0.28 + strength * 0.72).toFixed(2)),

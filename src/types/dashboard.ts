@@ -52,6 +52,8 @@ export interface RegionHeatValue {
   count?: number
   percent?: string
   rankLabel?: string
+  // 该区域各警情分类的案件数（key = 分类名）。用于左侧分类筛选时按类重算热力。
+  categoryValues?: Record<string, number>
   x?: number
   y?: number
   lng?: number

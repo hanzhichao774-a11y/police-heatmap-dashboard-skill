@@ -1,19 +1,44 @@
 <template>
-  <HudPanel title="警情分类图例说明" class="legend-panel">
+  <HudPanel title="警情分类筛选" class="legend-panel">
     <div class="legend-list">
-      <article v-for="item in legendItems" :key="item.name" class="legend-card">
-        <div class="legend-card__icon" :style="{ '--accent': item.color }">
-          <component :is="item.icon" :size="30" />
+      <article
+        class="filter-card"
+        :class="{ active: activeCategory === null }"
+        role="button"
+        tabindex="0"
+        @click="$emit('select-category', null)"
+        @keydown.enter.prevent="$emit('select-category', null)"
+        @keydown.space.prevent="$emit('select-category', null)"
+      >
+        <div class="filter-card__icon" :style="{ '--accent': '#2aa9ff' }">
+          <LayoutGrid :size="26" />
         </div>
-        <div class="legend-card__copy">
-          <h3>{{ item.name }}</h3>
-          <p>{{ item.desc }}</p>
+        <h3>全部警情</h3>
+        <span class="filter-card__count">{{ formatNumber(total) }}</span>
+        <Check v-if="activeCategory === null" class="filter-card__check" :size="16" />
+      </article>
+
+      <article
+        v-for="item in items"
+        :key="item.name"
+        class="filter-card"
+        :class="{ active: activeCategory === item.name }"
+        :style="{ '--accent': item.color }"
+        role="button"
+        tabindex="0"
+        @click="$emit('select-category', item.name)"
+        @keydown.enter.prevent="$emit('select-category', item.name)"
+        @keydown.space.prevent="$emit('select-category', item.name)"
+      >
+        <div class="filter-card__icon">
+          <component :is="item.icon" :size="26" />
         </div>
-        <span class="legend-card__swatch" :style="{ backgroundColor: item.color }" />
+        <h3>{{ item.name }}</h3>
+        <span class="filter-card__count">{{ formatNumber(item.value) }}</span>
+        <Check v-if="activeCategory === item.name" class="filter-card__check" :size="16" />
       </article>
     </div>
 
-    <p class="legend-note">说明：{{ legendDesc }}</p>
     <div class="density">
       <h3>核密度图例（警情密度）</h3>
       <div class="density__bar" />
@@ -26,20 +51,37 @@
 </template>
 
 <script setup lang="ts">
-import { Car, Flame, Grid2X2, HandHeart, Shield, Siren, UsersRound } from 'lucide-vue-next'
+import { computed } from 'vue'
+import { Car, Check, Flame, Grid2X2, HandHeart, LayoutGrid, Shield, Siren, UsersRound } from 'lucide-vue-next'
 import HudPanel from './HudPanel.vue'
+import type { CategoryItem } from '../types/dashboard'
+import { formatNumber } from '../utils/format'
 
-defineProps<{
-  legendDesc: string
+const props = defineProps<{
+  categories: CategoryItem[]
+  total: number
+  activeCategory: string | null
 }>()
 
-const legendItems = [
-  { name: '治安警情', desc: '治安巡逻、扰乱秩序等', color: '#1677ff', icon: Shield },
-  { name: '纠纷警情', desc: '矛盾纠纷、邻里纠纷等', color: '#7c4dff', icon: UsersRound },
-  { name: '交通警情', desc: '交通事故、交通违法等', color: '#22d7e8', icon: Car },
-  { name: '刑事警情', desc: '刑事案件、违法犯罪等', color: '#ff5a1f', icon: Siren },
-  { name: '求助警情', desc: '群众求助、紧急救助等', color: '#73df33', icon: HandHeart },
-  { name: '火灾警情', desc: '火灾报警、消防救援等', color: '#ffca2f', icon: Flame },
-  { name: '其他警情', desc: '其他类型、综合类警情', color: '#9aa8b6', icon: Grid2X2 },
-]
+defineEmits<{
+  'select-category': [name: string | null]
+}>()
+
+const iconByName: Record<string, typeof Shield> = {
+  治安警情: Shield,
+  纠纷警情: UsersRound,
+  交通警情: Car,
+  刑事警情: Siren,
+  求助警情: HandHeart,
+  火灾警情: Flame,
+  其他警情: Grid2X2,
+}
+
+// 以 screen.categories 为准（含当日数量/颜色），补上图标。
+const items = computed(() =>
+  props.categories.map((item) => ({
+    ...item,
+    icon: iconByName[item.name] ?? Grid2X2,
+  })),
+)
 </script>

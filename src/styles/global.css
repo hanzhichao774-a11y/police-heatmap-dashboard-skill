@@ -229,66 +229,89 @@ button {
 
 .legend-list {
   display: grid;
-  gap: 6px;
-}
-
-.legend-card {
-  display: grid;
-  grid-template-columns: 42px 1fr 10px;
   gap: 8px;
-  align-items: center;
-  min-height: 47px;
-  padding: 5px 8px;
-  border: 1px solid rgba(37, 150, 246, 0.2);
-  border-radius: 8px;
-  background: rgba(3, 20, 44, 0.68);
 }
 
-.legend-card__icon {
+.filter-card {
+  position: relative;
   display: grid;
-  width: 38px;
+  grid-template-columns: 40px 1fr auto;
+  gap: 10px;
+  align-items: center;
+  min-height: 50px;
+  padding: 6px 12px 6px 8px;
+  border: 1px solid rgba(37, 150, 246, 0.22);
+  border-radius: 10px;
+  background: rgba(3, 20, 44, 0.68);
+  cursor: pointer;
+  transition: border-color 160ms ease, background 160ms ease, box-shadow 160ms ease;
+}
+
+.filter-card:hover {
+  border-color: rgba(80, 190, 255, 0.55);
+  background: rgba(6, 32, 66, 0.82);
+}
+
+.filter-card.active {
+  border-color: color-mix(in srgb, var(--accent, #2aa9ff) 85%, #ffffff 8%);
+  background: color-mix(in srgb, var(--accent, #2aa9ff) 16%, rgba(3, 20, 44, 0.9));
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--accent, #2aa9ff) 55%, transparent),
+    0 0 18px color-mix(in srgb, var(--accent, #2aa9ff) 45%, transparent);
+}
+
+.filter-card__icon {
+  display: grid;
+  width: 36px;
   height: 36px;
   place-items: center;
   color: #eaffff;
-  border: 1px solid color-mix(in srgb, var(--accent) 68%, #ffffff 12%);
+  border: 1px solid color-mix(in srgb, var(--accent, #2aa9ff) 68%, #ffffff 12%);
   border-radius: 8px;
   background:
-    radial-gradient(circle, color-mix(in srgb, var(--accent) 55%, transparent), transparent 68%),
+    radial-gradient(circle, color-mix(in srgb, var(--accent, #2aa9ff) 55%, transparent), transparent 68%),
     rgba(255, 255, 255, 0.06);
-  box-shadow: 0 0 18px color-mix(in srgb, var(--accent) 58%, transparent);
+  box-shadow: 0 0 16px color-mix(in srgb, var(--accent, #2aa9ff) 52%, transparent);
 }
 
-.legend-card__copy h3 {
-  margin: 0 0 2px;
-  font-size: 13px;
-}
-
-.legend-card__copy p {
+.filter-card h3 {
   margin: 0;
-  color: #b7c9dc;
-  font-size: 11px;
-  line-height: 1.28;
-}
-
-.legend-card__swatch {
-  width: 11px;
-  height: 11px;
-  border-radius: 2px;
-  box-shadow: 0 0 10px currentColor;
-}
-
-.legend-note {
-  margin: auto 4px 0;
-  color: #13dfff;
+  font-size: 14px;
   font-weight: 700;
-  font-size: 11px;
-  line-height: 1.35;
+}
+
+.filter-card__count {
+  color: #cfe6fb;
+  font-size: 14px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.filter-card.active .filter-card__count {
+  color: #ffffff;
+}
+
+.filter-card__check {
+  position: absolute;
+  top: 50%;
+  right: -2px;
+  transform: translate(-2px, -50%);
+  color: color-mix(in srgb, var(--accent, #2aa9ff) 70%, #ffffff 30%);
+}
+
+.filter-card.active {
+  padding-right: 26px;
 }
 
 .density h3 {
   margin: 0 0 6px;
   color: #e7f7ff;
   font-size: 11px;
+}
+
+.density {
+  margin-top: auto;
+  padding-top: 12px;
 }
 
 .density__bar {
@@ -1051,12 +1074,13 @@ button {
     grid-template-columns: 310px minmax(560px, 1fr) 360px;
   }
 
-  .legend-card {
-    grid-template-columns: 38px 1fr 10px;
+  .filter-card {
+    grid-template-columns: 36px 1fr auto;
+    min-height: 46px;
   }
 
-  .legend-card__icon {
-    width: 36px;
+  .filter-card__icon {
+    width: 34px;
     height: 34px;
   }
 

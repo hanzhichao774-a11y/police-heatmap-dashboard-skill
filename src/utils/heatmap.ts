@@ -79,25 +79,51 @@ export function resolveHeatPointPosition(
   return null
 }
 
-function regionValuesToHeatPoints(config: HeatConfig | undefined, features: SvgFeaturePath[]): HeatPoint[] {
+function regionValuesToHeatPoints(
+  config: HeatConfig | undefined,
+  features: SvgFeaturePath[],
+  activeCategory?: string | null,
+): HeatPoint[] {
   if (!config) return []
   if (config.regionValues?.length) {
-    return config.regionValues.map((regionValue) => ({
-      name: regionValue.name,
-      adcode: regionValue.adcode,
-      value: regionValue.value,
-      depth: regionValue.depth,
-      x: regionValue.x,
-      y: regionValue.y,
-      lng: regionValue.lng,
-      lat: regionValue.lat,
-      radius: regionValue.radius,
-      tier: regionValue.tier,
-      opacity: regionValue.opacity,
-      core: regionValue.core,
-      falloff: regionValue.falloff,
-      spread: regionValue.spread,
-    }))
+    // 分类筛选：取各街道该分类计数，在当前分类内重新归一化到 0-100。
+    let categoryMax = 0
+    let hasCategoryData = false
+    if (activeCategory) {
+      for (const rv of config.regionValues) {
+        if (rv.categoryValues) hasCategoryData = true
+        categoryMax = Math.max(categoryMax, rv.categoryValues?.[activeCategory] ?? 0)
+      }
+    }
+    // 区分两种「该分类无热区」：
+    //  - 该屏完全没有 categoryValues 字段（如城市级）→ 退回全量，避免误空屏；
+    //  - 有分类数据但该分类计数全为 0（如「其他警情」=0）→ 正常显示空热区。
+    const useCategory = Boolean(activeCategory) && hasCategoryData
+    return config.regionValues
+      .map((regionValue) => {
+        let value = regionValue.value
+        if (useCategory && activeCategory) {
+          const catCount = regionValue.categoryValues?.[activeCategory] ?? 0
+          value = categoryMax > 0 ? Math.round((catCount / categoryMax) * 100) : 0
+        }
+        return {
+          name: regionValue.name,
+          adcode: regionValue.adcode,
+          value,
+          depth: regionValue.depth,
+          x: regionValue.x,
+          y: regionValue.y,
+          lng: regionValue.lng,
+          lat: regionValue.lat,
+          radius: regionValue.radius,
+          tier: regionValue.tier,
+          opacity: regionValue.opacity,
+          core: regionValue.core,
+          falloff: regionValue.falloff,
+          spread: regionValue.spread,
+        }
+      })
+      .filter((point) => point.value > 0)
   }
   if (config.heatPoints?.length) return config.heatPoints
   return (config.hotAreas ?? []).map((name) => ({
@@ -215,6 +241,7 @@ export function buildHeatmapJsModel(
   features: SvgFeaturePath[],
   width: number,
   height: number,
+  activeCategory?: string | null,
 ): HeatmapJsModel {
   const minValue = config?.visualScale?.minValue ?? 0
   const maxValue = config?.visualScale?.maxValue ?? 100
@@ -222,7 +249,7 @@ export function buildHeatmapJsModel(
   const opacityScale = config?.visualScale?.opacity ?? 1
   const intensity = clamp(config?.intensity ?? 1, 0.2, 1.8)
 
-  const points = regionValuesToHeatPoints(config, features)
+  const points = regionValuesToHeatPoints(config, features, activeCategory)
     .flatMap((point) => {
       const position = resolveHeatPointPosition(point, bounds, features, width, height)
       if (!position) return []
