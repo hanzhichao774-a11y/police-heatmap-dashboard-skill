@@ -9,15 +9,20 @@ const inputPath = path.resolve(rootDir, process.argv[2] ?? 'public/data/customer
 const outputPath = path.resolve(rootDir, process.argv[3] ?? 'public/data/dashboard.json')
 const geojsonPath = path.resolve(rootDir, 'public/maps/110105.geojson')
 
-const categoryDefs = [
-  { name: '治安警情', color: '#1677ff', patterns: ['治安', '扰序', '噪音', '滋事', '聚集'] },
-  { name: '纠纷警情', color: '#7c4dff', patterns: ['纠纷'] },
-  { name: '交通警情', color: '#22d7e8', patterns: ['交通', '事故', '酒驾'] },
-  { name: '刑事警情', color: '#ff5a1f', patterns: ['诈骗', '盗窃', '抢劫', '伤害', '刑事'] },
-  { name: '求助警情', color: '#73df33', patterns: ['求助', '走失', '救助'] },
-  { name: '火灾警情', color: '#ffca2f', patterns: ['火灾', '火情', '消防'] },
-  { name: '其他警情', color: '#9aa8b6', patterns: [] },
+// 方案A：分类完全由真实数据字段驱动（默认取「案由」aymc），不再写死分类名。
+// 颜色按出现频次排名从调色板依次分配；最多展示 TOP10 个分类。
+const CATEGORY_FIELD = 'aymc'
+const MAX_CATEGORIES = 10
+const CATEGORY_PALETTE = [
+  '#1677ff', '#7c4dff', '#22d7e8', '#ff5a1f', '#73df33',
+  '#ffca2f', '#ff6fb5', '#36d1a8', '#a0d911', '#9aa8b6',
 ]
+
+// 取一条记录的分类名（数据原值；不带「警情」后缀的自动补上，保持展示一致）。
+function categoryName(record) {
+  const raw = String(record[CATEGORY_FIELD] ?? '').trim() || '未分类'
+  return raw.includes('警情') ? raw : `${raw}警情`
+}
 
 const streetAliases = {
   三里屯街道: ['三里屯', '太古里', '酒吧街', '工体北路'],
@@ -92,9 +97,18 @@ function parseDate(value) {
   return Number.isNaN(date.getTime()) ? null : date
 }
 
-function classify(record) {
-  const text = [record.aymc, record.ayflmc, record.ajmc, record.jyaq].filter(Boolean).join(' ')
-  return categoryDefs.find((category) => category.patterns.some((pattern) => text.includes(pattern))) ?? categoryDefs[categoryDefs.length - 1]
+// 从全部匹配记录里按频次排出分类顺序，最多取 TOP10，并依次分配调色板颜色。
+// 这个顺序/颜色映射全局只算一次，供月级、各天切片、热力 categoryValues 复用，保证配色稳定。
+function buildCategoryOrder(records) {
+  const counts = new Map()
+  for (const record of records) {
+    const name = categoryName(record)
+    counts.set(name, (counts.get(name) ?? 0) + 1)
+  }
+  return [...counts.entries()]
+    .sort((left, right) => right[1] - left[1])
+    .slice(0, MAX_CATEGORIES)
+    .map(([name], index) => ({ name, color: CATEGORY_PALETTE[index % CATEGORY_PALETTE.length] }))
 }
 
 function percent(count, total) {
@@ -138,8 +152,8 @@ function buildRegionValues(records, matchOf) {
     }
     const stat = byStreet.get(matcher.adcode)
     stat.count += 1
-    const categoryName = classify(record).name
-    stat.categoryValues[categoryName] = (stat.categoryValues[categoryName] ?? 0) + 1
+    const cat = categoryName(record)
+    stat.categoryValues[cat] = (stat.categoryValues[cat] ?? 0) + 1
   }
   const total = [...byStreet.values()].reduce((sum, item) => sum + item.count, 0)
   const maxCount = Math.max(...[...byStreet.values()].map((item) => item.count), 1)
@@ -165,13 +179,14 @@ function buildRegionValues(records, matchOf) {
     })
 }
 
-function buildCategoriesFrom(records) {
-  const counts = new Map(categoryDefs.map((item) => [item.name, 0]))
+// 按全局分类顺序统计本批记录的各分类数量（含当天为 0 的分类，保证筛选列表跨天稳定）。
+function buildCategoriesFrom(records, categoryOrder) {
+  const counts = new Map(categoryOrder.map((item) => [item.name, 0]))
   for (const record of records) {
-    const category = classify(record)
-    counts.set(category.name, (counts.get(category.name) ?? 0) + 1)
+    const name = categoryName(record)
+    if (counts.has(name)) counts.set(name, counts.get(name) + 1)
   }
-  return categoryDefs.map((item) => {
+  return categoryOrder.map((item) => {
     const value = counts.get(item.name) ?? 0
     return { name: item.name, value, percent: percent(value, records.length), color: item.color }
   })
@@ -219,9 +234,12 @@ function adaptCustomerData(raw, geojson) {
     matched.push(record)
   }
 
+  // 全局分类顺序（按月度频次 TOP10），颜色固定，供月级与各天复用，保证配色与列表稳定。
+  const categoryOrder = buildCategoryOrder(matched)
+
   // —— 月级（屏级静态）聚合：作为「无 days 当天」回退 + 趋势图序列 ——
   const monthRegionValues = buildRegionValues(matched, matchOf)
-  const monthCategories = buildCategoriesFrom(matched)
+  const monthCategories = buildCategoriesFrom(matched, categoryOrder)
   const monthHourly = buildHourlyFrom(matched)
 
   // 真实每日总数序列（趋势图）：index 0 = 5/1。
@@ -245,7 +263,7 @@ function adaptCustomerData(raw, geojson) {
         yoy: signedPercent(dailyTotals[day - 1], Math.round((dailyTotals[day - 1] || 1) * 0.86)),
       },
       legendDesc: `当前为客户数据适配后的朝阳区 5月${day}日 街道级警情核密度分布`,
-      categories: buildCategoriesFrom(dayRecords),
+      categories: buildCategoriesFrom(dayRecords, categoryOrder),
       hourly: buildHourlyFrom(dayRecords),
       heatConfig: {
         className: 'district',

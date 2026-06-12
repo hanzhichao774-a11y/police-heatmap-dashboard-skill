@@ -224,24 +224,31 @@ button {
 .legend-panel .hud-panel__body {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 7px;
+  min-height: 0;
 }
 
 .legend-list {
-  display: grid;
-  gap: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding-right: 2px;
 }
 
 .filter-card {
   position: relative;
   display: grid;
-  grid-template-columns: 40px 1fr auto;
-  gap: 10px;
+  grid-template-columns: 32px 1fr auto;
+  gap: 8px;
   align-items: center;
-  min-height: 50px;
-  padding: 6px 12px 6px 8px;
+  min-height: 40px;
+  flex-shrink: 0;
+  padding: 5px 10px 5px 7px;
   border: 1px solid rgba(37, 150, 246, 0.22);
-  border-radius: 10px;
+  border-radius: 9px;
   background: rgba(3, 20, 44, 0.68);
   cursor: pointer;
   transition: border-color 160ms ease, background 160ms ease, box-shadow 160ms ease;
@@ -262,27 +269,27 @@ button {
 
 .filter-card__icon {
   display: grid;
-  width: 36px;
-  height: 36px;
+  width: 30px;
+  height: 30px;
   place-items: center;
   color: #eaffff;
   border: 1px solid color-mix(in srgb, var(--accent, #2aa9ff) 68%, #ffffff 12%);
-  border-radius: 8px;
+  border-radius: 7px;
   background:
     radial-gradient(circle, color-mix(in srgb, var(--accent, #2aa9ff) 55%, transparent), transparent 68%),
     rgba(255, 255, 255, 0.06);
-  box-shadow: 0 0 16px color-mix(in srgb, var(--accent, #2aa9ff) 52%, transparent);
+  box-shadow: 0 0 13px color-mix(in srgb, var(--accent, #2aa9ff) 52%, transparent);
 }
 
 .filter-card h3 {
   margin: 0;
-  font-size: 14px;
+  font-size: 12px;
   font-weight: 700;
 }
 
 .filter-card__count {
   color: #cfe6fb;
-  font-size: 14px;
+  font-size: 12px;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
@@ -310,12 +317,14 @@ button {
 }
 
 .density {
-  margin-top: auto;
-  padding-top: 12px;
+  flex-shrink: 0;
+  margin-top: 4px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(37, 150, 246, 0.18);
 }
 
 .density__bar {
-  height: 17px;
+  height: 14px;
   border: 1px solid rgba(255, 255, 255, 0.12);
   background: linear-gradient(90deg, #681dff 0%, #13b6ff 22%, #31dfc5 42%, #f4ec34 63%, #ff7a25 80%, #d81634 100%);
   box-shadow: 0 0 16px rgba(28, 203, 255, 0.25);

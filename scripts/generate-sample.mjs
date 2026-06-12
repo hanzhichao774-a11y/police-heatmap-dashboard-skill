@@ -27,6 +27,7 @@ const streets = [
 ]
 
 // 分类 → [aymc, ayflmc, 案件名后缀, 简要经过]
+// 故意造 >10 个案由(aymc)，用于演示 adapter 的「分类数据驱动 + 超过10类取TOP10」。
 const categories = [
   { aymc: '诈骗', ayflmc: '电信诈骗', suffix: '电诈警情', jyaq: '群众在网络交易中被骗。' },
   { aymc: '盗窃', ayflmc: '入室盗窃', suffix: '盗窃警情', jyaq: '居民报称家中财物被盗。' },
@@ -35,6 +36,11 @@ const categories = [
   { aymc: '治安', ayflmc: '扰序滋事', suffix: '治安警情', jyaq: '公共场所有人酒后滋事。' },
   { aymc: '求助', ayflmc: '群众求助', suffix: '群众求助', jyaq: '老人走失家属报警求助。' },
   { aymc: '火灾', ayflmc: '火情', suffix: '火灾警情', jyaq: '商铺后厨起火已扑灭。' },
+  { aymc: '抢劫', ayflmc: '街面抢劫', suffix: '抢劫警情', jyaq: '行人财物被抢。' },
+  { aymc: '伤害', ayflmc: '故意伤害', suffix: '伤害警情', jyaq: '两人冲突致一人受伤。' },
+  { aymc: '醉酒', ayflmc: '醉酒滋事', suffix: '醉酒警情', jyaq: '醉酒人员需现场处置。' },
+  { aymc: '走失', ayflmc: '人员走失', suffix: '走失警情', jyaq: '家属报称亲属走失。' },
+  { aymc: '噪音', ayflmc: '噪音扰民', suffix: '噪音警情', jyaq: '居民投诉夜间噪音。' },
 ]
 
 // 确定性伪随机，保证每次生成结果一致、可复现。

@@ -67,21 +67,25 @@ defineEmits<{
   'select-category': [name: string | null]
 }>()
 
-const iconByName: Record<string, typeof Shield> = {
-  治安警情: Shield,
-  纠纷警情: UsersRound,
-  交通警情: Car,
-  刑事警情: Siren,
-  求助警情: HandHeart,
-  火灾警情: Flame,
-  其他警情: Grid2X2,
+// 分类名由真实数据驱动，图标用「关键词→图标」弱映射，命中不到给默认网格图标。
+const iconRules: Array<{ icon: typeof Shield; keywords: string[] }> = [
+  { icon: Shield, keywords: ['治安', '扰序', '滋事', '噪音', '醉酒'] },
+  { icon: UsersRound, keywords: ['纠纷', '矛盾', '邻里'] },
+  { icon: Car, keywords: ['交通', '事故', '车'] },
+  { icon: Siren, keywords: ['刑事', '诈骗', '盗窃', '抢劫', '伤害', '犯罪'] },
+  { icon: HandHeart, keywords: ['求助', '救助', '走失'] },
+  { icon: Flame, keywords: ['火灾', '火情', '消防'] },
+]
+
+function iconForCategory(name: string): typeof Shield {
+  return iconRules.find((rule) => rule.keywords.some((kw) => name.includes(kw)))?.icon ?? Grid2X2
 }
 
 // 以 screen.categories 为准（含当日数量/颜色），补上图标。
 const items = computed(() =>
   props.categories.map((item) => ({
     ...item,
-    icon: iconByName[item.name] ?? Grid2X2,
+    icon: iconForCategory(item.name),
   })),
 )
 </script>
