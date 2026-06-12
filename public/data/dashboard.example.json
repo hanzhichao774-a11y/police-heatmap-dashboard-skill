@@ -1,0 +1,50 @@
+{
+  "currentAdcode": "110105",
+  "currentDate": 16,
+  "screens": {
+    "110105": {
+      "summary": {
+        "total": 8562,
+        "mom": "-6.3%",
+        "yoy": "+15.8%"
+      },
+      "heatConfig": {
+        "className": "district",
+        "intensity": 1.05,
+        "visualScale": { "opacity": 1, "radiusScale": 1, "coreScale": 1, "falloff": 1 },
+        "regionValues": [
+          { "name": "三里屯街道", "value": 100, "count": 1353, "percent": "16.2%", "radius": 10.5, "tier": "critical", "depth": 1, "core": 0.96, "spread": 0.92 },
+          { "name": "望京街道", "value": 96, "count": 1189, "percent": "14.2%", "radius": 12, "tier": "critical", "depth": 0.96, "core": 0.9, "spread": 0.96 },
+          { "name": "建外街道", "value": 94, "count": 1076, "percent": "12.9%", "radius": 11.5, "tier": "critical", "depth": 0.98, "core": 0.92, "spread": 0.94 },
+          { "name": "酒仙桥街道", "value": 78, "count": 871, "percent": "10.4%", "radius": 12, "tier": "high", "depth": 0.68, "core": 0.4, "spread": 1 },
+          { "name": "双井街道", "value": 74, "count": 757, "percent": "9.1%", "radius": 12, "tier": "high", "depth": 0.74, "core": 0.46, "spread": 1 }
+        ]
+      },
+      "mapCallouts": [
+        { "label": "三里屯派出所", "name": "三里屯街道", "side": "line-right", "line": 118, "angle": -12 },
+        { "label": "望京派出所", "name": "望京街道", "side": "line-left", "line": 102, "angle": 12 }
+      ]
+    },
+    "110105004": {
+      "summary": {
+        "total": 1386,
+        "mom": "-4.9%",
+        "yoy": "+18.6%"
+      },
+      "heatConfig": {
+        "className": "street",
+        "intensity": 0.88,
+        "visualScale": { "opacity": 1, "radiusScale": 1, "coreScale": 1, "falloff": 1 },
+        "regionValues": [
+          { "name": "太古里南区", "x": 55, "y": 36, "value": 100, "count": 342, "percent": "24.7%", "radius": 15, "tier": "critical", "depth": 1, "core": 0.96 },
+          { "name": "酒吧街片区", "x": 36, "y": 52, "value": 92, "count": 286, "percent": "20.6%", "radius": 15, "tier": "critical", "depth": 0.92, "core": 0.88 },
+          { "name": "工体北路", "x": 67, "y": 63, "value": 84, "count": 238, "percent": "17.2%", "radius": 14, "tier": "high", "depth": 0.84, "core": 0.7 }
+        ]
+      },
+      "mapCallouts": [
+        { "label": "太古里警务站", "name": "太古里南区", "side": "line-left", "line": 92, "angle": 8 },
+        { "label": "酒吧街巡控点", "name": "酒吧街片区", "side": "line-right", "line": 96, "angle": -8 }
+      ]
+    }
+  }
+}

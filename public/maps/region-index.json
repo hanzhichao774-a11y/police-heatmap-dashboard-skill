@@ -1,0 +1,851 @@
+{
+  "generatedAt": "2026-06-11T09:24:01.495Z",
+  "notes": [
+    "Downloaded Beijing district GeoJSON from https://geo.datav.aliyun.com/areas_v3/bound/110000_full.json",
+    "Loaded Chaoyang street GeoJSON from /Users/zhichao.han/Downloads/110100/110105.json"
+  ],
+  "regions": [
+    {
+      "adcode": "110000",
+      "name": "北京市",
+      "level": "city",
+      "parentCode": "100000",
+      "geojsonPath": "/maps/110000.geojson",
+      "source": "DataV GeoAtlas areas_v3",
+      "isFallback": false,
+      "drillTarget": "110105",
+      "drillTargetName": "朝阳区"
+    },
+    {
+      "adcode": "110105",
+      "name": "朝阳区",
+      "level": "district",
+      "parentCode": "110000",
+      "geojsonPath": "/maps/110105.geojson",
+      "fallbackGeojsonPath": "/maps/demo/110105.demo.geojson",
+      "source": "paid local GeoJSON: /Users/zhichao.han/Downloads/110100/110105.json",
+      "isFallback": false,
+      "drillTarget": "110105004",
+      "drillTargetName": "三里屯街道",
+      "drillTargets": [
+        {
+          "adcode": "110105001",
+          "name": "建外街道",
+          "level": "street"
+        },
+        {
+          "adcode": "110105014",
+          "name": "六里屯街道",
+          "level": "street"
+        },
+        {
+          "adcode": "110105008",
+          "name": "安贞街道",
+          "level": "street"
+        },
+        {
+          "adcode": "110105026",
+          "name": "望京街道",
+          "level": "street"
+        },
+        {
+          "adcode": "110105002",
+          "name": "朝外街道",
+          "level": "street"
+        },
+        {
+          "adcode": "110105024",
+          "name": "太阳宫镇",
+          "level": "street"
+        },
+        {
+          "adcode": "110105010",
+          "name": "小关街道",
+          "level": "street"
+        },
+        {
+          "adcode": "110105041",
+          "name": "豆各庄镇",
+          "level": "street"
+        },
+        {
+          "adcode": "110105015",
+          "name": "八里庄街道",
+          "level": "street"
+        },
+        {
+          "adcode": "110105013",
+          "name": "团结湖街道",
+          "level": "street"
+        },
+        {
+          "adcode": "110105005",
+          "name": "左家庄街道",
+          "level": "street"
+        },
+        {
+          "adcode": "110105018",
+          "name": "潘家园街道",
+          "level": "street"
+        },
+        {
+          "adcode": "110105031",
+          "name": "奥运村街道",
+          "level": "street"
+        },
+        {
+          "adcode": "110105006",
+          "name": "香河园街道",
+          "level": "street"
+        },
+        {
+          "adcode": "110105043",
+          "name": "望京开发街道",
+          "level": "street"
+        },
+        {
+          "adcode": "110105011",
+          "name": "酒仙桥街道",
+          "level": "street"
+        },
+        {
+          "adcode": "110105012",
+          "name": "麦子店街道",
+          "level": "street"
+        },
+        {
+          "adcode": "110105400",
+          "name": "首都机场街道",
+          "level": "street"
+        },
+        {
+          "adcode": "110105017",
+          "name": "劲松街道",
+          "level": "street"
+        },
+        {
+          "adcode": "110105029",
+          "name": "平房镇",
+          "level": "street"
+        },
+        {
+          "adcode": "110105007",
+          "name": "和平街街道",
+          "level": "street"
+        },
+        {
+          "adcode": "110105035",
+          "name": "管庄镇",
+          "level": "street"
+        },
+        {
+          "adcode": "110105016",
+          "name": "双井街道",
+          "level": "street"
+        },
+        {
+          "adcode": "110105019",
+          "name": "垡头街道",
+          "level": "street"
+        },
+        {
+          "adcode": "110105021",
+          "name": "南磨房镇",
+          "level": "street"
+        },
+        {
+          "adcode": "110105039",
+          "name": "东坝镇",
+          "level": "street"
+        },
+        {
+          "adcode": "110105030",
+          "name": "东风镇",
+          "level": "street"
+        },
+        {
+          "adcode": "110105037",
+          "name": "孙河镇",
+          "level": "street"
+        },
+        {
+          "adcode": "110105023",
+          "name": "将台镇",
+          "level": "street"
+        },
+        {
+          "adcode": "110105033",
+          "name": "常营镇",
+          "level": "street"
+        },
+        {
+          "adcode": "110105025",
+          "name": "大屯街道",
+          "level": "street"
+        },
+        {
+          "adcode": "110105036",
+          "name": "金盏镇",
+          "level": "street"
+        },
+        {
+          "adcode": "110105034",
+          "name": "三间房镇",
+          "level": "street"
+        },
+        {
+          "adcode": "110105027",
+          "name": "小红门镇",
+          "level": "street"
+        },
+        {
+          "adcode": "110105038",
+          "name": "崔各庄镇",
+          "level": "street"
+        },
+        {
+          "adcode": "110105032",
+          "name": "来广营镇",
+          "level": "street"
+        },
+        {
+          "adcode": "110105042",
+          "name": "王四营镇",
+          "level": "street"
+        },
+        {
+          "adcode": "110105022",
+          "name": "高碑店镇",
+          "level": "street"
+        },
+        {
+          "adcode": "110105040",
+          "name": "黑庄户镇",
+          "level": "street"
+        },
+        {
+          "adcode": "110105004",
+          "name": "三里屯街道",
+          "level": "street"
+        },
+        {
+          "adcode": "110105009",
+          "name": "亚运村街道",
+          "level": "street"
+        },
+        {
+          "adcode": "110105028",
+          "name": "十八里店镇",
+          "level": "street"
+        },
+        {
+          "adcode": "110105003",
+          "name": "呼家楼街道",
+          "level": "street"
+        }
+      ]
+    },
+    {
+      "adcode": "110105001",
+      "name": "建外街道",
+      "level": "street",
+      "parentCode": "110105",
+      "geojsonPath": "/maps/streets/110105001.geojson",
+      "fallbackGeojsonPath": "/maps/demo/110105004.demo.geojson",
+      "source": "paid local GeoJSON: /Users/zhichao.han/Downloads/110100/110105.json + demo internal areas",
+      "isFallback": false,
+      "hasPartialFallback": true,
+      "fallbackBadgeLabel": "内部片区 fallback demo",
+      "drillTarget": null,
+      "drillTargetName": null
+    },
+    {
+      "adcode": "110105014",
+      "name": "六里屯街道",
+      "level": "street",
+      "parentCode": "110105",
+      "geojsonPath": "/maps/streets/110105014.geojson",
+      "fallbackGeojsonPath": "/maps/demo/110105004.demo.geojson",
+      "source": "paid local GeoJSON: /Users/zhichao.han/Downloads/110100/110105.json + demo internal areas",
+      "isFallback": false,
+      "hasPartialFallback": true,
+      "fallbackBadgeLabel": "内部片区 fallback demo",
+      "drillTarget": null,
+      "drillTargetName": null
+    },
+    {
+      "adcode": "110105008",
+      "name": "安贞街道",
+      "level": "street",
+      "parentCode": "110105",
+      "geojsonPath": "/maps/streets/110105008.geojson",
+      "fallbackGeojsonPath": "/maps/demo/110105004.demo.geojson",
+      "source": "paid local GeoJSON: /Users/zhichao.han/Downloads/110100/110105.json + demo internal areas",
+      "isFallback": false,
+      "hasPartialFallback": true,
+      "fallbackBadgeLabel": "内部片区 fallback demo",
+      "drillTarget": null,
+      "drillTargetName": null
+    },
+    {
+      "adcode": "110105026",
+      "name": "望京街道",
+      "level": "street",
+      "parentCode": "110105",
+      "geojsonPath": "/maps/streets/110105026.geojson",
+      "fallbackGeojsonPath": "/maps/demo/110105004.demo.geojson",
+      "source": "paid local GeoJSON: /Users/zhichao.han/Downloads/110100/110105.json + demo internal areas",
+      "isFallback": false,
+      "hasPartialFallback": true,
+      "fallbackBadgeLabel": "内部片区 fallback demo",
+      "drillTarget": null,
+      "drillTargetName": null
+    },
+    {
+      "adcode": "110105002",
+      "name": "朝外街道",
+      "level": "street",
+      "parentCode": "110105",
+      "geojsonPath": "/maps/streets/110105002.geojson",
+      "fallbackGeojsonPath": "/maps/demo/110105004.demo.geojson",
+      "source": "paid local GeoJSON: /Users/zhichao.han/Downloads/110100/110105.json + demo internal areas",
+      "isFallback": false,
+      "hasPartialFallback": true,
+      "fallbackBadgeLabel": "内部片区 fallback demo",
+      "drillTarget": null,
+      "drillTargetName": null
+    },
+    {
+      "adcode": "110105024",
+      "name": "太阳宫镇",
+      "level": "street",
+      "parentCode": "110105",
+      "geojsonPath": "/maps/streets/110105024.geojson",
+      "fallbackGeojsonPath": "/maps/demo/110105004.demo.geojson",
+      "source": "paid local GeoJSON: /Users/zhichao.han/Downloads/110100/110105.json + demo internal areas",
+      "isFallback": false,
+      "hasPartialFallback": true,
+      "fallbackBadgeLabel": "内部片区 fallback demo",
+      "drillTarget": null,
+      "drillTargetName": null
+    },
+    {
+      "adcode": "110105010",
+      "name": "小关街道",
+      "level": "street",
+      "parentCode": "110105",
+      "geojsonPath": "/maps/streets/110105010.geojson",
+      "fallbackGeojsonPath": "/maps/demo/110105004.demo.geojson",
+      "source": "paid local GeoJSON: /Users/zhichao.han/Downloads/110100/110105.json + demo internal areas",
+      "isFallback": false,
+      "hasPartialFallback": true,
+      "fallbackBadgeLabel": "内部片区 fallback demo",
+      "drillTarget": null,
+      "drillTargetName": null
+    },
+    {
+      "adcode": "110105041",
+      "name": "豆各庄镇",
+      "level": "street",
+      "parentCode": "110105",
+      "geojsonPath": "/maps/streets/110105041.geojson",
+      "fallbackGeojsonPath": "/maps/demo/110105004.demo.geojson",
+      "source": "paid local GeoJSON: /Users/zhichao.han/Downloads/110100/110105.json + demo internal areas",
+      "isFallback": false,
+      "hasPartialFallback": true,
+      "fallbackBadgeLabel": "内部片区 fallback demo",
+      "drillTarget": null,
+      "drillTargetName": null
+    },
+    {
+      "adcode": "110105015",
+      "name": "八里庄街道",
+      "level": "street",
+      "parentCode": "110105",
+      "geojsonPath": "/maps/streets/110105015.geojson",
+      "fallbackGeojsonPath": "/maps/demo/110105004.demo.geojson",
+      "source": "paid local GeoJSON: /Users/zhichao.han/Downloads/110100/110105.json + demo internal areas",
+      "isFallback": false,
+      "hasPartialFallback": true,
+      "fallbackBadgeLabel": "内部片区 fallback demo",
+      "drillTarget": null,
+      "drillTargetName": null
+    },
+    {
+      "adcode": "110105013",
+      "name": "团结湖街道",
+      "level": "street",
+      "parentCode": "110105",
+      "geojsonPath": "/maps/streets/110105013.geojson",
+      "fallbackGeojsonPath": "/maps/demo/110105004.demo.geojson",
+      "source": "paid local GeoJSON: /Users/zhichao.han/Downloads/110100/110105.json + demo internal areas",
+      "isFallback": false,
+      "hasPartialFallback": true,
+      "fallbackBadgeLabel": "内部片区 fallback demo",
+      "drillTarget": null,
+      "drillTargetName": null
+    },
+    {
+      "adcode": "110105005",
+      "name": "左家庄街道",
+      "level": "street",
+      "parentCode": "110105",
+      "geojsonPath": "/maps/streets/110105005.geojson",
+      "fallbackGeojsonPath": "/maps/demo/110105004.demo.geojson",
+      "source": "paid local GeoJSON: /Users/zhichao.han/Downloads/110100/110105.json + demo internal areas",
+      "isFallback": false,
+      "hasPartialFallback": true,
+      "fallbackBadgeLabel": "内部片区 fallback demo",
+      "drillTarget": null,
+      "drillTargetName": null
+    },
+    {
+      "adcode": "110105018",
+      "name": "潘家园街道",
+      "level": "street",
+      "parentCode": "110105",
+      "geojsonPath": "/maps/streets/110105018.geojson",
+      "fallbackGeojsonPath": "/maps/demo/110105004.demo.geojson",
+      "source": "paid local GeoJSON: /Users/zhichao.han/Downloads/110100/110105.json + demo internal areas",
+      "isFallback": false,
+      "hasPartialFallback": true,
+      "fallbackBadgeLabel": "内部片区 fallback demo",
+      "drillTarget": null,
+      "drillTargetName": null
+    },
+    {
+      "adcode": "110105031",
+      "name": "奥运村街道",
+      "level": "street",
+      "parentCode": "110105",
+      "geojsonPath": "/maps/streets/110105031.geojson",
+      "fallbackGeojsonPath": "/maps/demo/110105004.demo.geojson",
+      "source": "paid local GeoJSON: /Users/zhichao.han/Downloads/110100/110105.json + demo internal areas",
+      "isFallback": false,
+      "hasPartialFallback": true,
+      "fallbackBadgeLabel": "内部片区 fallback demo",
+      "drillTarget": null,
+      "drillTargetName": null
+    },
+    {
+      "adcode": "110105006",
+      "name": "香河园街道",
+      "level": "street",
+      "parentCode": "110105",
+      "geojsonPath": "/maps/streets/110105006.geojson",
+      "fallbackGeojsonPath": "/maps/demo/110105004.demo.geojson",
+      "source": "paid local GeoJSON: /Users/zhichao.han/Downloads/110100/110105.json + demo internal areas",
+      "isFallback": false,
+      "hasPartialFallback": true,
+      "fallbackBadgeLabel": "内部片区 fallback demo",
+      "drillTarget": null,
+      "drillTargetName": null
+    },
+    {
+      "adcode": "110105043",
+      "name": "望京开发街道",
+      "level": "street",
+      "parentCode": "110105",
+      "geojsonPath": "/maps/streets/110105043.geojson",
+      "fallbackGeojsonPath": "/maps/demo/110105004.demo.geojson",
+      "source": "paid local GeoJSON: /Users/zhichao.han/Downloads/110100/110105.json + demo internal areas",
+      "isFallback": false,
+      "hasPartialFallback": true,
+      "fallbackBadgeLabel": "内部片区 fallback demo",
+      "drillTarget": null,
+      "drillTargetName": null
+    },
+    {
+      "adcode": "110105011",
+      "name": "酒仙桥街道",
+      "level": "street",
+      "parentCode": "110105",
+      "geojsonPath": "/maps/streets/110105011.geojson",
+      "fallbackGeojsonPath": "/maps/demo/110105004.demo.geojson",
+      "source": "paid local GeoJSON: /Users/zhichao.han/Downloads/110100/110105.json + demo internal areas",
+      "isFallback": false,
+      "hasPartialFallback": true,
+      "fallbackBadgeLabel": "内部片区 fallback demo",
+      "drillTarget": null,
+      "drillTargetName": null
+    },
+    {
+      "adcode": "110105012",
+      "name": "麦子店街道",
+      "level": "street",
+      "parentCode": "110105",
+      "geojsonPath": "/maps/streets/110105012.geojson",
+      "fallbackGeojsonPath": "/maps/demo/110105004.demo.geojson",
+      "source": "paid local GeoJSON: /Users/zhichao.han/Downloads/110100/110105.json + demo internal areas",
+      "isFallback": false,
+      "hasPartialFallback": true,
+      "fallbackBadgeLabel": "内部片区 fallback demo",
+      "drillTarget": null,
+      "drillTargetName": null
+    },
+    {
+      "adcode": "110105400",
+      "name": "首都机场街道",
+      "level": "street",
+      "parentCode": "110105",
+      "geojsonPath": "/maps/streets/110105400.geojson",
+      "fallbackGeojsonPath": "/maps/demo/110105004.demo.geojson",
+      "source": "paid local GeoJSON: /Users/zhichao.han/Downloads/110100/110105.json + demo internal areas",
+      "isFallback": false,
+      "hasPartialFallback": true,
+      "fallbackBadgeLabel": "内部片区 fallback demo",
+      "drillTarget": null,
+      "drillTargetName": null
+    },
+    {
+      "adcode": "110105017",
+      "name": "劲松街道",
+      "level": "street",
+      "parentCode": "110105",
+      "geojsonPath": "/maps/streets/110105017.geojson",
+      "fallbackGeojsonPath": "/maps/demo/110105004.demo.geojson",
+      "source": "paid local GeoJSON: /Users/zhichao.han/Downloads/110100/110105.json + demo internal areas",
+      "isFallback": false,
+      "hasPartialFallback": true,
+      "fallbackBadgeLabel": "内部片区 fallback demo",
+      "drillTarget": null,
+      "drillTargetName": null
+    },
+    {
+      "adcode": "110105029",
+      "name": "平房镇",
+      "level": "street",
+      "parentCode": "110105",
+      "geojsonPath": "/maps/streets/110105029.geojson",
+      "fallbackGeojsonPath": "/maps/demo/110105004.demo.geojson",
+      "source": "paid local GeoJSON: /Users/zhichao.han/Downloads/110100/110105.json + demo internal areas",
+      "isFallback": false,
+      "hasPartialFallback": true,
+      "fallbackBadgeLabel": "内部片区 fallback demo",
+      "drillTarget": null,
+      "drillTargetName": null
+    },
+    {
+      "adcode": "110105007",
+      "name": "和平街街道",
+      "level": "street",
+      "parentCode": "110105",
+      "geojsonPath": "/maps/streets/110105007.geojson",
+      "fallbackGeojsonPath": "/maps/demo/110105004.demo.geojson",
+      "source": "paid local GeoJSON: /Users/zhichao.han/Downloads/110100/110105.json + demo internal areas",
+      "isFallback": false,
+      "hasPartialFallback": true,
+      "fallbackBadgeLabel": "内部片区 fallback demo",
+      "drillTarget": null,
+      "drillTargetName": null
+    },
+    {
+      "adcode": "110105035",
+      "name": "管庄镇",
+      "level": "street",
+      "parentCode": "110105",
+      "geojsonPath": "/maps/streets/110105035.geojson",
+      "fallbackGeojsonPath": "/maps/demo/110105004.demo.geojson",
+      "source": "paid local GeoJSON: /Users/zhichao.han/Downloads/110100/110105.json + demo internal areas",
+      "isFallback": false,
+      "hasPartialFallback": true,
+      "fallbackBadgeLabel": "内部片区 fallback demo",
+      "drillTarget": null,
+      "drillTargetName": null
+    },
+    {
+      "adcode": "110105016",
+      "name": "双井街道",
+      "level": "street",
+      "parentCode": "110105",
+      "geojsonPath": "/maps/streets/110105016.geojson",
+      "fallbackGeojsonPath": "/maps/demo/110105004.demo.geojson",
+      "source": "paid local GeoJSON: /Users/zhichao.han/Downloads/110100/110105.json + demo internal areas",
+      "isFallback": false,
+      "hasPartialFallback": true,
+      "fallbackBadgeLabel": "内部片区 fallback demo",
+      "drillTarget": null,
+      "drillTargetName": null
+    },
+    {
+      "adcode": "110105019",
+      "name": "垡头街道",
+      "level": "street",
+      "parentCode": "110105",
+      "geojsonPath": "/maps/streets/110105019.geojson",
+      "fallbackGeojsonPath": "/maps/demo/110105004.demo.geojson",
+      "source": "paid local GeoJSON: /Users/zhichao.han/Downloads/110100/110105.json + demo internal areas",
+      "isFallback": false,
+      "hasPartialFallback": true,
+      "fallbackBadgeLabel": "内部片区 fallback demo",
+      "drillTarget": null,
+      "drillTargetName": null
+    },
+    {
+      "adcode": "110105021",
+      "name": "南磨房镇",
+      "level": "street",
+      "parentCode": "110105",
+      "geojsonPath": "/maps/streets/110105021.geojson",
+      "fallbackGeojsonPath": "/maps/demo/110105004.demo.geojson",
+      "source": "paid local GeoJSON: /Users/zhichao.han/Downloads/110100/110105.json + demo internal areas",
+      "isFallback": false,
+      "hasPartialFallback": true,
+      "fallbackBadgeLabel": "内部片区 fallback demo",
+      "drillTarget": null,
+      "drillTargetName": null
+    },
+    {
+      "adcode": "110105039",
+      "name": "东坝镇",
+      "level": "street",
+      "parentCode": "110105",
+      "geojsonPath": "/maps/streets/110105039.geojson",
+      "fallbackGeojsonPath": "/maps/demo/110105004.demo.geojson",
+      "source": "paid local GeoJSON: /Users/zhichao.han/Downloads/110100/110105.json + demo internal areas",
+      "isFallback": false,
+      "hasPartialFallback": true,
+      "fallbackBadgeLabel": "内部片区 fallback demo",
+      "drillTarget": null,
+      "drillTargetName": null
+    },
+    {
+      "adcode": "110105030",
+      "name": "东风镇",
+      "level": "street",
+      "parentCode": "110105",
+      "geojsonPath": "/maps/streets/110105030.geojson",
+      "fallbackGeojsonPath": "/maps/demo/110105004.demo.geojson",
+      "source": "paid local GeoJSON: /Users/zhichao.han/Downloads/110100/110105.json + demo internal areas",
+      "isFallback": false,
+      "hasPartialFallback": true,
+      "fallbackBadgeLabel": "内部片区 fallback demo",
+      "drillTarget": null,
+      "drillTargetName": null
+    },
+    {
+      "adcode": "110105037",
+      "name": "孙河镇",
+      "level": "street",
+      "parentCode": "110105",
+      "geojsonPath": "/maps/streets/110105037.geojson",
+      "fallbackGeojsonPath": "/maps/demo/110105004.demo.geojson",
+      "source": "paid local GeoJSON: /Users/zhichao.han/Downloads/110100/110105.json + demo internal areas",
+      "isFallback": false,
+      "hasPartialFallback": true,
+      "fallbackBadgeLabel": "内部片区 fallback demo",
+      "drillTarget": null,
+      "drillTargetName": null
+    },
+    {
+      "adcode": "110105023",
+      "name": "将台镇",
+      "level": "street",
+      "parentCode": "110105",
+      "geojsonPath": "/maps/streets/110105023.geojson",
+      "fallbackGeojsonPath": "/maps/demo/110105004.demo.geojson",
+      "source": "paid local GeoJSON: /Users/zhichao.han/Downloads/110100/110105.json + demo internal areas",
+      "isFallback": false,
+      "hasPartialFallback": true,
+      "fallbackBadgeLabel": "内部片区 fallback demo",
+      "drillTarget": null,
+      "drillTargetName": null
+    },
+    {
+      "adcode": "110105033",
+      "name": "常营镇",
+      "level": "street",
+      "parentCode": "110105",
+      "geojsonPath": "/maps/streets/110105033.geojson",
+      "fallbackGeojsonPath": "/maps/demo/110105004.demo.geojson",
+      "source": "paid local GeoJSON: /Users/zhichao.han/Downloads/110100/110105.json + demo internal areas",
+      "isFallback": false,
+      "hasPartialFallback": true,
+      "fallbackBadgeLabel": "内部片区 fallback demo",
+      "drillTarget": null,
+      "drillTargetName": null
+    },
+    {
+      "adcode": "110105025",
+      "name": "大屯街道",
+      "level": "street",
+      "parentCode": "110105",
+      "geojsonPath": "/maps/streets/110105025.geojson",
+      "fallbackGeojsonPath": "/maps/demo/110105004.demo.geojson",
+      "source": "paid local GeoJSON: /Users/zhichao.han/Downloads/110100/110105.json + demo internal areas",
+      "isFallback": false,
+      "hasPartialFallback": true,
+      "fallbackBadgeLabel": "内部片区 fallback demo",
+      "drillTarget": null,
+      "drillTargetName": null
+    },
+    {
+      "adcode": "110105036",
+      "name": "金盏镇",
+      "level": "street",
+      "parentCode": "110105",
+      "geojsonPath": "/maps/streets/110105036.geojson",
+      "fallbackGeojsonPath": "/maps/demo/110105004.demo.geojson",
+      "source": "paid local GeoJSON: /Users/zhichao.han/Downloads/110100/110105.json + demo internal areas",
+      "isFallback": false,
+      "hasPartialFallback": true,
+      "fallbackBadgeLabel": "内部片区 fallback demo",
+      "drillTarget": null,
+      "drillTargetName": null
+    },
+    {
+      "adcode": "110105034",
+      "name": "三间房镇",
+      "level": "street",
+      "parentCode": "110105",
+      "geojsonPath": "/maps/streets/110105034.geojson",
+      "fallbackGeojsonPath": "/maps/demo/110105004.demo.geojson",
+      "source": "paid local GeoJSON: /Users/zhichao.han/Downloads/110100/110105.json + demo internal areas",
+      "isFallback": false,
+      "hasPartialFallback": true,
+      "fallbackBadgeLabel": "内部片区 fallback demo",
+      "drillTarget": null,
+      "drillTargetName": null
+    },
+    {
+      "adcode": "110105027",
+      "name": "小红门镇",
+      "level": "street",
+      "parentCode": "110105",
+      "geojsonPath": "/maps/streets/110105027.geojson",
+      "fallbackGeojsonPath": "/maps/demo/110105004.demo.geojson",
+      "source": "paid local GeoJSON: /Users/zhichao.han/Downloads/110100/110105.json + demo internal areas",
+      "isFallback": false,
+      "hasPartialFallback": true,
+      "fallbackBadgeLabel": "内部片区 fallback demo",
+      "drillTarget": null,
+      "drillTargetName": null
+    },
+    {
+      "adcode": "110105038",
+      "name": "崔各庄镇",
+      "level": "street",
+      "parentCode": "110105",
+      "geojsonPath": "/maps/streets/110105038.geojson",
+      "fallbackGeojsonPath": "/maps/demo/110105004.demo.geojson",
+      "source": "paid local GeoJSON: /Users/zhichao.han/Downloads/110100/110105.json + demo internal areas",
+      "isFallback": false,
+      "hasPartialFallback": true,
+      "fallbackBadgeLabel": "内部片区 fallback demo",
+      "drillTarget": null,
+      "drillTargetName": null
+    },
+    {
+      "adcode": "110105032",
+      "name": "来广营镇",
+      "level": "street",
+      "parentCode": "110105",
+      "geojsonPath": "/maps/streets/110105032.geojson",
+      "fallbackGeojsonPath": "/maps/demo/110105004.demo.geojson",
+      "source": "paid local GeoJSON: /Users/zhichao.han/Downloads/110100/110105.json + demo internal areas",
+      "isFallback": false,
+      "hasPartialFallback": true,
+      "fallbackBadgeLabel": "内部片区 fallback demo",
+      "drillTarget": null,
+      "drillTargetName": null
+    },
+    {
+      "adcode": "110105042",
+      "name": "王四营镇",
+      "level": "street",
+      "parentCode": "110105",
+      "geojsonPath": "/maps/streets/110105042.geojson",
+      "fallbackGeojsonPath": "/maps/demo/110105004.demo.geojson",
+      "source": "paid local GeoJSON: /Users/zhichao.han/Downloads/110100/110105.json + demo internal areas",
+      "isFallback": false,
+      "hasPartialFallback": true,
+      "fallbackBadgeLabel": "内部片区 fallback demo",
+      "drillTarget": null,
+      "drillTargetName": null
+    },
+    {
+      "adcode": "110105022",
+      "name": "高碑店镇",
+      "level": "street",
+      "parentCode": "110105",
+      "geojsonPath": "/maps/streets/110105022.geojson",
+      "fallbackGeojsonPath": "/maps/demo/110105004.demo.geojson",
+      "source": "paid local GeoJSON: /Users/zhichao.han/Downloads/110100/110105.json + demo internal areas",
+      "isFallback": false,
+      "hasPartialFallback": true,
+      "fallbackBadgeLabel": "内部片区 fallback demo",
+      "drillTarget": null,
+      "drillTargetName": null
+    },
+    {
+      "adcode": "110105040",
+      "name": "黑庄户镇",
+      "level": "street",
+      "parentCode": "110105",
+      "geojsonPath": "/maps/streets/110105040.geojson",
+      "fallbackGeojsonPath": "/maps/demo/110105004.demo.geojson",
+      "source": "paid local GeoJSON: /Users/zhichao.han/Downloads/110100/110105.json + demo internal areas",
+      "isFallback": false,
+      "hasPartialFallback": true,
+      "fallbackBadgeLabel": "内部片区 fallback demo",
+      "drillTarget": null,
+      "drillTargetName": null
+    },
+    {
+      "adcode": "110105004",
+      "name": "三里屯街道",
+      "level": "street",
+      "parentCode": "110105",
+      "geojsonPath": "/maps/streets/110105004.geojson",
+      "fallbackGeojsonPath": "/maps/demo/110105004.demo.geojson",
+      "source": "paid local GeoJSON: /Users/zhichao.han/Downloads/110100/110105.json + demo internal areas",
+      "isFallback": false,
+      "hasPartialFallback": true,
+      "fallbackBadgeLabel": "内部片区 fallback demo",
+      "drillTarget": null,
+      "drillTargetName": null
+    },
+    {
+      "adcode": "110105009",
+      "name": "亚运村街道",
+      "level": "street",
+      "parentCode": "110105",
+      "geojsonPath": "/maps/streets/110105009.geojson",
+      "fallbackGeojsonPath": "/maps/demo/110105004.demo.geojson",
+      "source": "paid local GeoJSON: /Users/zhichao.han/Downloads/110100/110105.json + demo internal areas",
+      "isFallback": false,
+      "hasPartialFallback": true,
+      "fallbackBadgeLabel": "内部片区 fallback demo",
+      "drillTarget": null,
+      "drillTargetName": null
+    },
+    {
+      "adcode": "110105028",
+      "name": "十八里店镇",
+      "level": "street",
+      "parentCode": "110105",
+      "geojsonPath": "/maps/streets/110105028.geojson",
+      "fallbackGeojsonPath": "/maps/demo/110105004.demo.geojson",
+      "source": "paid local GeoJSON: /Users/zhichao.han/Downloads/110100/110105.json + demo internal areas",
+      "isFallback": false,
+      "hasPartialFallback": true,
+      "fallbackBadgeLabel": "内部片区 fallback demo",
+      "drillTarget": null,
+      "drillTargetName": null
+    },
+    {
+      "adcode": "110105003",
+      "name": "呼家楼街道",
+      "level": "street",
+      "parentCode": "110105",
+      "geojsonPath": "/maps/streets/110105003.geojson",
+      "fallbackGeojsonPath": "/maps/demo/110105004.demo.geojson",
+      "source": "paid local GeoJSON: /Users/zhichao.han/Downloads/110100/110105.json + demo internal areas",
+      "isFallback": false,
+      "hasPartialFallback": true,
+      "fallbackBadgeLabel": "内部片区 fallback demo",
+      "drillTarget": null,
+      "drillTargetName": null
+    }
+  ]
+}

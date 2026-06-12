@@ -1,0 +1,141 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.local/police-heatmap-dashboard.schema.json",
+  "title": "Police Heatmap Dashboard Input",
+  "type": "object",
+  "required": ["currentAdcode", "currentDate", "screens"],
+  "properties": {
+    "currentAdcode": { "type": "string" },
+    "currentDate": { "type": "integer", "minimum": 1, "maximum": 31 },
+    "screens": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "level": { "enum": ["city", "district", "street"] },
+          "adcode": { "type": "string" },
+          "name": { "type": "string" },
+          "title": { "type": "string" },
+          "subtitle": { "type": "string" },
+          "breadcrumb": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["name", "adcode", "level"],
+              "properties": {
+                "name": { "type": "string" },
+                "adcode": { "type": "string" },
+                "level": { "enum": ["city", "district", "street"] }
+              }
+            }
+          },
+          "summary": {
+            "type": "object",
+            "properties": {
+              "total": { "type": "number" },
+              "mom": { "type": "string" },
+              "yoy": { "type": "string" }
+            }
+          },
+          "legendDesc": { "type": "string" },
+          "mapTitle": { "type": "string" },
+          "rankTitle": { "type": "string" },
+          "rankSubtitle": { "type": "string" },
+          "categories": { "type": "array" },
+          "trend30Days": { "type": "array", "items": { "type": "number" } },
+          "trendCompare": { "type": "array", "items": { "type": "number" } },
+          "hourly": { "type": "array", "items": { "type": "number" } },
+          "hotRank": { "type": "array" },
+          "mapCallouts": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["label", "side"],
+              "properties": {
+                "label": { "type": "string" },
+                "x": { "type": "number", "minimum": 0, "maximum": 100 },
+                "y": { "type": "number", "minimum": 0, "maximum": 100 },
+                "lng": { "type": "number" },
+                "lat": { "type": "number" },
+                "adcode": { "type": "string" },
+                "name": { "type": "string" },
+                "side": { "enum": ["line-left", "line-right"] },
+                "line": { "type": "number" },
+                "angle": { "type": "number" },
+                "icon": { "enum": ["shield", "pin"] }
+              }
+            }
+          },
+          "heatConfig": {
+            "type": "object",
+            "properties": {
+              "className": { "enum": ["city", "district", "street"] },
+              "hotAreas": { "type": "array", "items": { "type": "string" } },
+              "intensity": { "type": "number" },
+              "heatPoints": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": ["value"],
+                  "properties": {
+                    "name": { "type": "string" },
+                    "adcode": { "type": "string" },
+                    "x": { "type": "number", "minimum": 0, "maximum": 100 },
+                    "y": { "type": "number", "minimum": 0, "maximum": 100 },
+                    "lng": { "type": "number" },
+                    "lat": { "type": "number" },
+                    "value": { "type": "number", "minimum": 0, "maximum": 100 },
+                    "radius": { "type": "number" },
+                    "tier": { "enum": ["low", "medium", "high", "critical"] },
+                    "depth": { "type": "number", "minimum": 0, "maximum": 1.6 },
+                    "opacity": { "type": "number", "minimum": 0, "maximum": 1.6 },
+                    "core": { "type": "number", "minimum": 0, "maximum": 1.6 },
+                    "falloff": { "type": "number" },
+                    "spread": { "type": "number" }
+                  }
+                }
+              },
+              "regionValues": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": ["value"],
+                  "properties": {
+                    "name": { "type": "string" },
+                    "adcode": { "type": "string" },
+                    "value": { "type": "number", "minimum": 0, "maximum": 100 },
+                    "count": { "type": "number" },
+                    "percent": { "type": "string" },
+                    "rankLabel": { "type": "string" },
+                    "x": { "type": "number", "minimum": 0, "maximum": 100 },
+                    "y": { "type": "number", "minimum": 0, "maximum": 100 },
+                    "lng": { "type": "number" },
+                    "lat": { "type": "number" },
+                    "radius": { "type": "number" },
+                    "tier": { "enum": ["low", "medium", "high", "critical"] },
+                    "depth": { "type": "number", "minimum": 0, "maximum": 1.6 },
+                    "opacity": { "type": "number", "minimum": 0, "maximum": 1.6 },
+                    "core": { "type": "number", "minimum": 0, "maximum": 1.6 },
+                    "falloff": { "type": "number" },
+                    "spread": { "type": "number" }
+                  }
+                }
+              },
+              "visualScale": {
+                "type": "object",
+                "properties": {
+                  "minValue": { "type": "number" },
+                  "maxValue": { "type": "number" },
+                  "opacity": { "type": "number" },
+                  "radiusScale": { "type": "number" },
+                  "coreScale": { "type": "number" },
+                  "falloff": { "type": "number" }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

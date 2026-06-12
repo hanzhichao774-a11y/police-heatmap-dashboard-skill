@@ -1,0 +1,196 @@
+{
+  "type": "FeatureCollection",
+  "name": "三里屯街道片区 fallback demo GeoJSON",
+  "metadata": {
+    "source": "demo",
+    "isFallback": true,
+    "reason": "No public real 三里屯街道 grid GeoJSON was confirmed during source research."
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "太古里南区",
+        "adcode": "110105004001",
+        "level": "street",
+        "source": "demo",
+        "isFallback": true
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              116.445669,
+              39.9383364
+            ],
+            [
+              116.4541384,
+              39.9383364
+            ],
+            [
+              116.4541384,
+              39.9321204
+            ],
+            [
+              116.445669,
+              39.9321204
+            ],
+            [
+              116.445669,
+              39.9383364
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "酒吧街片区",
+        "adcode": "110105004002",
+        "level": "street",
+        "source": "demo",
+        "isFallback": true
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              116.4408036,
+              39.93585
+            ],
+            [
+              116.4462096,
+              39.93585
+            ],
+            [
+              116.4462096,
+              39.9292196
+            ],
+            [
+              116.4408036,
+              39.9292196
+            ],
+            [
+              116.4408036,
+              39.93585
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "工体北路",
+        "adcode": "110105004003",
+        "level": "street",
+        "source": "demo",
+        "isFallback": true
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              116.4444076,
+              39.931706
+            ],
+            [
+              116.4544988,
+              39.931706
+            ],
+            [
+              116.4544988,
+              39.9271476
+            ],
+            [
+              116.4444076,
+              39.9271476
+            ],
+            [
+              116.4444076,
+              39.931706
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "幸福三村",
+        "adcode": "110105004004",
+        "level": "street",
+        "source": "demo",
+        "isFallback": true
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              116.442966,
+              39.9424804
+            ],
+            [
+              116.4487324,
+              39.9424804
+            ],
+            [
+              116.4487324,
+              39.937922
+            ],
+            [
+              116.442966,
+              39.937922
+            ],
+            [
+              116.442966,
+              39.9424804
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "使馆东街",
+        "adcode": "110105004005",
+        "level": "street",
+        "source": "demo",
+        "isFallback": true
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              116.4487324,
+              39.9437236
+            ],
+            [
+              116.4544988,
+              39.9437236
+            ],
+            [
+              116.4544988,
+              39.9387508
+            ],
+            [
+              116.4487324,
+              39.9387508
+            ],
+            [
+              116.4487324,
+              39.9437236
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}

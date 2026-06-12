@@ -1,0 +1,417 @@
+{
+  "type": "FeatureCollection",
+  "name": "朝阳区街道 fallback demo GeoJSON",
+  "metadata": {
+    "source": "demo",
+    "isFallback": true,
+    "reason": "No directly downloadable public real Chaoyang street GeoJSON was confirmed during source research."
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "望京街道",
+        "adcode": "110105026",
+        "level": "street",
+        "source": "demo",
+        "isFallback": true
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              116.42,
+              40.02
+            ],
+            [
+              116.53,
+              40.03
+            ],
+            [
+              116.56,
+              39.98
+            ],
+            [
+              116.47,
+              39.95
+            ],
+            [
+              116.39,
+              39.97
+            ],
+            [
+              116.42,
+              40.02
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "酒仙桥街道",
+        "adcode": "110105011",
+        "level": "street",
+        "source": "demo",
+        "isFallback": true
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              116.53,
+              39.99
+            ],
+            [
+              116.62,
+              39.98
+            ],
+            [
+              116.64,
+              39.91
+            ],
+            [
+              116.55,
+              39.88
+            ],
+            [
+              116.49,
+              39.93
+            ],
+            [
+              116.53,
+              39.99
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "三里屯街道",
+        "adcode": "110105004",
+        "level": "street",
+        "source": "demo",
+        "isFallback": true
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              116.4,
+              39.95
+            ],
+            [
+              116.47,
+              39.95
+            ],
+            [
+              116.49,
+              39.89
+            ],
+            [
+              116.43,
+              39.86
+            ],
+            [
+              116.37,
+              39.89
+            ],
+            [
+              116.4,
+              39.95
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "建外街道",
+        "adcode": "110105001",
+        "level": "street",
+        "source": "demo",
+        "isFallback": true
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              116.37,
+              39.89
+            ],
+            [
+              116.43,
+              39.86
+            ],
+            [
+              116.44,
+              39.8
+            ],
+            [
+              116.36,
+              39.79
+            ],
+            [
+              116.31,
+              39.84
+            ],
+            [
+              116.37,
+              39.89
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "双井街道",
+        "adcode": "110105016",
+        "level": "street",
+        "source": "demo",
+        "isFallback": true
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              116.49,
+              39.89
+            ],
+            [
+              116.56,
+              39.87
+            ],
+            [
+              116.57,
+              39.8
+            ],
+            [
+              116.49,
+              39.77
+            ],
+            [
+              116.44,
+              39.8
+            ],
+            [
+              116.49,
+              39.89
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "劲松街道",
+        "adcode": "110105017",
+        "level": "street",
+        "source": "demo",
+        "isFallback": true
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              116.43,
+              39.86
+            ],
+            [
+              116.49,
+              39.89
+            ],
+            [
+              116.49,
+              39.77
+            ],
+            [
+              116.41,
+              39.75
+            ],
+            [
+              116.36,
+              39.79
+            ],
+            [
+              116.43,
+              39.86
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "呼家楼街道",
+        "adcode": "110105003",
+        "level": "street",
+        "source": "demo",
+        "isFallback": true
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              116.47,
+              39.95
+            ],
+            [
+              116.53,
+              39.92
+            ],
+            [
+              116.55,
+              39.88
+            ],
+            [
+              116.49,
+              39.89
+            ],
+            [
+              116.47,
+              39.95
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "团结湖街道",
+        "adcode": "110105013",
+        "level": "street",
+        "source": "demo",
+        "isFallback": true
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              116.39,
+              39.97
+            ],
+            [
+              116.4,
+              39.95
+            ],
+            [
+              116.37,
+              39.89
+            ],
+            [
+              116.31,
+              39.91
+            ],
+            [
+              116.34,
+              39.97
+            ],
+            [
+              116.39,
+              39.97
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "麦子店街道",
+        "adcode": "110105012",
+        "level": "street",
+        "source": "demo",
+        "isFallback": true
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              116.49,
+              39.93
+            ],
+            [
+              116.55,
+              39.88
+            ],
+            [
+              116.53,
+              39.92
+            ],
+            [
+              116.47,
+              39.95
+            ],
+            [
+              116.47,
+              39.95
+            ],
+            [
+              116.49,
+              39.93
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "高碑店镇",
+        "adcode": "110105022",
+        "level": "street",
+        "source": "demo",
+        "isFallback": true
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              116.56,
+              39.8
+            ],
+            [
+              116.66,
+              39.8
+            ],
+            [
+              116.67,
+              39.72
+            ],
+            [
+              116.58,
+              39.7
+            ],
+            [
+              116.49,
+              39.77
+            ],
+            [
+              116.56,
+              39.8
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}
